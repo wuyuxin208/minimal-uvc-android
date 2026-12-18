@@ -79,7 +79,10 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
             },
             idle = {
                 videoSize = null
+                val wasHidden = noSignal.visibility != View.VISIBLE
                 noSignal.visibility = View.VISIBLE
+                // 仅在状态切回无信号时播放一次；重复 idle 不会反复闪动。
+                if (wasHidden) findViewById<LinearLayout>(R.id.no_signal_content).scheduleLayoutAnimation()
                 // 控制器已清空屏幕，这里恢复无视频时的整屏黑色布局。
                 updatePreviewLayout()
             },
@@ -318,6 +321,9 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
 
     private fun presentDialog(dialog: Dialog) {
         menuDialog?.dismiss()
+        // View 的此 API 自 Android 5 可用；同名 XML 属性到 API 31 才生效。
+        // 用代码裁切圆角，旧 Android / 鸿蒙上滚动内容也不会溢出卡片。
+        dialog.findViewById<View>(R.id.dialog_scroll)?.clipToOutline = true
         dialog.setCanceledOnTouchOutside(true)
         dialog.setOnDismissListener {
             // Android 会异步回调旧弹窗的关闭事件，不能清掉随后显示的新分辨率弹窗。
@@ -331,7 +337,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
         dialog.show()
         sizeDialog(dialog)
         dialog.window?.let { target ->
-            target.attributes = target.attributes.apply { dimAmount = 0.55f }
+            target.attributes = target.attributes.apply { dimAmount = 0.18f }
             enterImmersive(target)
             target.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
             enterImmersive(target)
@@ -345,11 +351,11 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
         val density = metrics.density
         val screenWidth = root.width.takeIf { it > 0 } ?: metrics.widthPixels
         val screenHeight = root.height.takeIf { it > 0 } ?: metrics.heightPixels
-        val width = minOf((400 * density).roundToInt(), screenWidth - (48 * density).roundToInt()).coerceAtLeast(1)
+        val width = minOf((440 * density).roundToInt(), screenWidth - (48 * density).roundToInt()).coerceAtLeast(1)
         val maxHeight = (screenHeight - (64 * density).roundToInt()).coerceAtLeast(1)
         target.decorView.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(maxHeight, View.MeasureSpec.AT_MOST))
-        // 限制弹窗高度，尺寸较多时在 ScrollView 内滚动，保持标题和状态可见。
+        // 限制弹窗高度；整张卡片可滚动，放大字体或选项较多时仍能到达每一项。
         target.setLayout(width, target.decorView.measuredHeight.coerceIn(1, maxHeight))
     }
 

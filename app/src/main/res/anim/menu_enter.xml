@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 只对菜单窗口做短暂过渡，不改变采集、解码或视频提交节奏。 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/fast_out_slow_in" android:shareInterpolator="true">
+    <alpha android:fromAlpha="0" android:toAlpha="1" android:duration="180" />
+    <scale android:fromXScale="0.97" android:toXScale="1"
+        android:fromYScale="0.97" android:toYScale="1"
+        android:pivotX="50%" android:pivotY="50%" android:duration="180" />
+    <translate android:fromYDelta="2%" android:toYDelta="0" android:duration="180" />
+</set>

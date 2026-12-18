@@ -1,14 +1,27 @@
-# Minimal UVC Android · 极简采集卡预览
+# Mini Display
+
+**让平板成为 Mac mini 的随身显示屏。**
+
+通过 UVC 采集卡将 Mac mini 的 HDMI 画面显示在平板上，打开即是画面，长按才出现设置。采用暖白、银灰和蓝色点缀的简洁界面；有视频时隐藏所有应用界面。
 
 Kotlin Android UVC 视频预览应用，面向仍支持安装 Android APK 的鸿蒙 4 / 老鸿蒙平板。使用 AndroidUSBCamera 的底层 libuvc，通过 SurfaceTexture / OpenGL ES 绘制到 SurfaceView。
 
-当前版本 **1.3.2**。已在 Huawei DBY-W09（鸿蒙 4、Android API 31）验证启动和菜单；用户真实接卡确认返回桌面再打开可以恢复视频。完整边界见 [验证说明](docs/public/VALIDATION.md)。
+当前版本 **1.4.1**，原项目名 Minimal UVC Android，仓库地址和应用包名保持不变。上一公开版本为 **1.3.2**；该版已在 Huawei DBY-W09（鸿蒙 4、Android API 31）验证启动和菜单，用户真实接卡确认返回桌面再打开可以恢复视频。新版与旧版的验证边界分别记录于 [验证说明](docs/public/VALIDATION.md)。
+
+这是独立开源项目，面向 Mac mini 外接显示场景，不代表 Apple 官方产品或认证。仍可接收其他兼容的 HDMI 视频源；无需安装 Mac 端程序。
+
+## 界面预览
+
+以下为 DBY-W09 平板上的实际界面截图，处于未接采集卡的状态。有视频后整个无信号页面隐藏。
+
+<img src="docs/public/images/no-signal.png" width="600" alt="Mini Display 无信号页面">
+<img src="docs/public/images/menu.png" width="600" alt="Mini Display 长按显示设置">
 
 ## 下载与安装
 
-**[下载最新版 APK](https://github.com/wuyuxin208/minimal-uvc-android/releases/latest)** · [v1.3.2 发布页](https://github.com/wuyuxin208/minimal-uvc-android/releases/tag/v1.3.2)
+**[下载最新版 APK](https://github.com/wuyuxin208/minimal-uvc-android/releases/download/v1.4.1/MiniDisplay-1.4.1-debug.apk)** · [v1.4.1 发布页](https://github.com/wuyuxin208/minimal-uvc-android/releases/tag/v1.4.1)
 
-下载发布页中的 `MinimalUvc-1.3.2-debug.apk`，传到平板并打开，按系统提示允许安装。APK 面向 ARM32 / ARM64，是当前测试使用的调试签名版本，不是应用商店正式签名包。首次启动及插入采集卡时，请允许系统相机与 USB 权限。
+下载发布页中的 `MiniDisplay-1.4.1-debug.apk`，传到平板并打开，按系统提示允许安装。APK 面向 ARM32 / ARM64，是当前测试使用的调试签名版本，不是应用商店正式签名包。首次启动及插入采集卡时，请允许系统相机与 USB 权限。
 
 Release 同时提供应用源码、上游原生库源码和 SHA-256 校验值。原生库修改与重新构建说明见 [第三方依赖](third_party/README.md)。
 
@@ -62,7 +75,7 @@ adb shell am start -n com.example.minimaluvc/.MainActivity
 
 也可以将 APK 传到平板后手动允许安装。首次相机权限和 USB 授权由操作系统弹窗，需手动允许。只有一个 USB 口时，先安装，随后连接采集卡与视频源；不必为了正常预览开启无线调试。
 
-接线：视频源 HDMI 输出 → 采集卡 HDMI 输入 → 采集卡 USB 输出 → 平板 OTG。Mac 如果作为视频源，也属于这条 HDMI 链路。
+接线：**Mac mini HDMI 输出 → 采集卡 HDMI 输入 → 采集卡 USB 输出 → 平板 OTG**。平板需要支持 USB Host，转接头与采集卡需要支持这条链路；单独用 USB 数据线连接 Mac mini 与平板不能代替采集卡。其他 HDMI 视频源使用相同方式。
 
 ## 源码入口
 

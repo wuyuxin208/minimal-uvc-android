@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 暖白、石墨灰和少量蓝色；视频层本身始终使用黑色。 -->
+    <color name="surface_canvas">#F5F5F7</color>
+    <color name="surface_card">#FCFCFD</color>
+    <color name="surface_group">#F0F0F3</color>
+    <color name="surface_selected">#E6F0FC</color>
+    <color name="surface_pressed">#DCE8F7</color>
+    <color name="hairline">#E3E3E8</color>
+    <color name="text_primary">#1D1D1F</color>
+    <color name="text_secondary">#626268</color>
+    <color name="text_tertiary">#707076</color>
+    <color name="accent_blue">#0066CC</color>
+    <color name="action_exit">#BE3934</color>
+</resources>

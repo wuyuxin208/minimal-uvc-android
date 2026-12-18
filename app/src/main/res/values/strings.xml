@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name" translatable="false">Mini Display</string>
+    <string name="app_purpose">Mac mini 外接显示</string>
     <string name="no_signal">无信号</string>
-    <string name="signal_connection_hint">连接采集卡与视频信号源</string>
+    <string name="signal_connection_hint">连接 Mac mini、采集卡与平板</string>
     <string name="menu_hint">长按屏幕打开菜单</string>
-    <string name="preview_menu">预览菜单</string>
+    <string name="preview_menu">显示设置</string>
+    <string name="menu_section">显示与连接</string>
+    <string name="menu_footer">专注眼前的画面</string>
+    <string name="resolution_section">选择输入分辨率</string>
+    <string name="notification_channel">采集卡连接</string>
+    <string name="notification_channel_description">保持采集卡连接，返回应用继续预览</string>
+    <string name="notification_title">采集卡保持连接</string>
+    <string name="notification_description">返回 Mini Display 继续预览；退出应用后断开连接</string>
     <string name="resolution">分辨率</string>
     <string name="resolution_menu_summary">当前：%1$s\n%2$s\n%3$s</string>
     <string name="resolution_current">当前：%1$s\n%2$s</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知必须使用单色轮廓，不能直接使用带白底的桌面图标。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M4,3h16a2,2 0,0 1,2 2v12a2,2 0,0 1,-2 2h-7v2h4v1H7v-1h4v-2H4a2,2 0,0 1,-2 -2V5a2,2 0,0 1,2 -2zM4,5v12h16V5z" />
+</vector>

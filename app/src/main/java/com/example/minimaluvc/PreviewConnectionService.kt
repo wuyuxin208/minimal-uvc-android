@@ -21,8 +21,8 @@ class PreviewConnectionService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val manager = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) {
-            manager.createNotificationChannel(NotificationChannel(CHANNEL, "采集卡连接", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "保持采集卡连接，返回应用继续预览"
+            manager.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.notification_channel), NotificationManager.IMPORTANCE_LOW).apply {
+                description = getString(R.string.notification_channel_description)
                 setShowBadge(false)
             })
         }
@@ -33,9 +33,9 @@ class PreviewConnectionService : Service() {
             @Suppress("DEPRECATION")
             Notification.Builder(this)
         }
-        val notification = builder.setSmallIcon(R.drawable.ic_launcher)
-            .setContentTitle("采集卡保持连接")
-            .setContentText("返回应用继续预览；退出应用后断开连接")
+        val notification = builder.setSmallIcon(R.drawable.ic_connection)
+            .setContentTitle(getString(R.string.notification_title))
+            .setContentText(getString(R.string.notification_description))
             .setContentIntent(open).setOngoing(true).setCategory(Notification.CATEGORY_SERVICE).build()
         if (Build.VERSION.SDK_INT >= 30) startForeground(NOTIFICATION, notification,
             ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA)

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6 / 7 使用完整图标；应用包名与签名保持不变。 -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/mini_display_icon" android:gravity="fill" android:filter="true" />

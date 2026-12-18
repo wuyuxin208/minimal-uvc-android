@@ -13,8 +13,8 @@ android {
         // 面向可安装 APK 的老鸿蒙平板侧载；不是鸿蒙系统版本号。
         // 不要直接提升 targetSdk：旧 UVC 库需另做新 Android 行为适配。
         targetSdk 28
-        versionCode 8
-        versionName '1.3.2'
+        versionCode 10
+        versionName '1.4.1'
         ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
     }
     buildTypes {
